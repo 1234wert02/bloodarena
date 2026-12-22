@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>BloodArena — Официальный Сайт</title><style>
+:root{--bg:#07050a;--card:rgba(22,16,32,0.88);--red:#ff1e42;--gold:#ffae00;--green:#00e676;--cyan:#00e5ff;--txt:#f7f4fc;--mut:#9c91ad}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#3d0c1c 0%,#120a1c 45%,var(--bg) 85%);color:var(--txt);min-height:100vh}
+header{position:sticky;top:0;z-index:30;padding:18px;text-align:center;background:rgba(10,7,15,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,30,66,0.4)}
+.logo{font-size:2.4rem;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#ff1e42,#ffae00,#ff1e42);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:flow 4s linear infinite}
+@keyframes flow{to{background-position:200% center}}
+.bar{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pill{background:rgba(24,18,35,0.95);border:1px solid #3c2c54;padding:8px 15px;border-radius:30px;font-size:0.86rem;font-weight:700;display:flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.ip{cursor:pointer;transition:0.2s}.ip:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tabs{display:flex;justify-content:center;gap:14px;margin-top:16px}
+.tab-btn{padding:10px 26px;border-radius:12px;border:1px solid #44325e;background:#161021;color:#d6cee3;font-size:1rem;font-weight:800;cursor:pointer;transition:0.25s}
+.tab-btn.active{background:linear-gradient(90deg,#ff1e42,#d90429);color:#fff;border-color:#ff4d6d;box-shadow:0 5px 18px rgba(255,30,66,0.4)}
+.wrap{max-width:1180px;margin:26px auto;padding:0 20px}
+.tab-pane{display:none}.tab-pane.active{display:block;animation:fade 0.25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sec{font-size:1.45rem;margin:28px 0 16px;display:flex;align-items:center;gap:10px;font-weight:800}
+.sec::before{content:"";width:6px;height:24px;background:linear-gradient(180deg,var(--red),var(--gold));border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,0.09);border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:0.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 14px 32px rgba(255,30,66,0.25)}
+.cname{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.price{font-size:1.8rem;font-weight:900;color:var(--gold);margin:6px 0 12px}
+.list{list-style:none;color:#dcd4e8;font-size:0.9rem;line-height:1.65;margin-bottom:18px}
+.list li::before{content:"✦ ";color:var(--red)}
+.buy{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(90deg,#ff1e42,#d90429);color:#fff;font-size:0.98rem;font-weight:800;cursor:pointer;transition:0.2s}
+.buy:hover{filter:brightness(1.15)}
+.modal{display:none;position:fixed;inset:0;background:rgba(4,3,7,0.88);backdrop-filter:blur(8px);justify-content:center;align-items:center;z-index:100;padding:15px}
+.mbox{background:#181322;border:1px solid #523b73;border-radius:18px;max-width:450px;width:100%;padding:26px;position:relative}
+.x{position:absolute;top:14px;right:18px;font-size:1.6rem;cursor:pointer;color:var(--mut)}
+input{width:100%;padding:11px;margin:6px 0 14px;border-radius:9px;border:1px solid #44325e;background:#0b0810;color:#fff;font-size:1rem}
+.pay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 14px}
+.pay-opt{background:#120d1a;border:1px solid #3c2c54;border-radius:9px;padding:9px 5px;text-align:center;cursor:pointer;font-size:0.8rem;font-weight:700}
+.pay-opt.active{border-color:var(--gold);background:rgba(255,174,0,0.15);color:var(--gold)}
+.qr-box{background:#fff;color:#000;padding:12px;border-radius:10px;text-align:center;margin:10px 0;font-size:0.85rem;font-weight:700}
+</style></head><body>
+
+<header><div class="logo" style="cursor:pointer;" onclick="secretClick()" title="BloodArena">⚔ BLOODARENA ⚔</div>
+<div class="bar">
+    <div class="pill"><span class="dot" id="stDot"></span><span id="stTxt" style="color:#00e676;">ОНЛАЙН</span> • Игроков: <b id="stCnt" style="color:#ffae00;">0/100</b></div>
+    <div class="pill">⏳ До ивента: <b id="evTime" style="color:#00e5ff;">29:59</b></div>
+    <div class="pill ip" onclick="cp('127.0.0.1')">🏠 Овнер (0 пинг): <b style="color:#00e676;">127.0.0.1</b></div>
+    <div class="pill ip" onclick="cp('26.35.93.22')">⚡ Radmin: <b style="color:#ffae00;">26.35.93.22</b></div>
+    <div class="pill ip" onclick="cp('stalling-solaris.tun.ply.gg')">🌐 Без VPN: <b style="color:#ffae00;">stalling-solaris.tun.ply.gg</b></div>
+</div>
+<div class="tabs">
+    <button class="tab-btn active" onclick="swTab('cases', this)">🎁 Кейсы (9 шт.)</button>
+    <button class="tab-btn" onclick="swTab('skins', this)">🎭 Скины</button><button class="tab-btn" onclick="swTab('models', this)">👑 3D-Модельки</button>
+</div>
+</header>
+<div class="wrap">
+<div id="tab-cases" class="tab-pane active">
+    <div class="sec">⚔ Кейсы режима «Киты за килы»</div><div class="grid">
+    <div class="card"><div><div class="cname" style="color:#ffb300;">Обычный Кейс Китов</div><div class="price">49 ₽</div><ul class="list"><li>Наборы Бойца и Лучника + шанс на VIP</li></ul></div><button class="buy" onclick="openM('Обычный Кейс Китов','case give {NICK} kits_bronze {CNT}',49,true)">Купить ключ</button></div>
+    <div class="card"><div><div class="cname" style="color:#ffe57f;">Редкий Кейс Китов</div><div class="price">129 ₽</div><ul class="list"><li>Алмазные наборы + шанс на Premium</li></ul></div><button class="buy" onclick="openM('Редкий Кейс Китов','case give {NICK} kits_gold {CNT}',129,true)">Купить ключ</button></div>
+    <div class="card"><div><div class="cname" style="color:#ff5252;">Легендарный Кейс Китов</div><div class="price">249 ₽</div><ul class="list"><li>Клинок Кровавой Арены + Незерит + Deluxe</li></ul></div><button class="buy" onclick="openM('Легендарный Кейс Китов','case give {NICK} kits_blood {CNT}',249,true)">Купить ключ</button></div>
+    </div>
+
+    <div class="sec">🛡 Кейсы режима «ПВП Арена»</div><div class="grid">
+    <div class="card"><div><div class="cname" style="color:#ffffff;">Железный ПВП-Кейс</div><div class="price">59 ₽</div><ul class="list"><li>Меч Острота IV, яблоки, жемчуг</li></ul></div><button class="buy" onclick="openM('Железный ПВП-Кейс','case give {NICK} pvp_warrior {CNT}',59,true)">Купить ключ</button></div>
+    <div class="card"><div><div class="cname" style="color:#00e5ff;">Алмазный ПВП-Кейс</div><div class="price">149 ₽</div><ul class="list"><li>Тотемы, Чар-яблоки, Незеритовая броня</li></ul></div><button class="buy" onclick="openM('Алмазный ПВП-Кейс','case give {NICK} pvp_gladiator {CNT}',149,true)">Купить ключ</button></div>
+    <div class="card"><div><div class="cname" style="color:#e040fb;">Незеритовый ПВП-Кейс</div><div class="price">299 ₽</div><ul class="list"><li>Огненный Незеритовый Меч + Тотемы</li></ul></div><button class="buy" onclick="openM('Незеритовый ПВП-Кейс','case give {NICK} pvp_champion {CNT}',299,true)">Купить ключ</button></div>
+    </div>
+
+    <div class="sec">⛏ Кейсы режима «Бески (Бесконечный блок и Жители)»</div><div class="grid">
+    <div class="card"><div><div class="cname" style="color:#00e676;">Начальный Кейс Бесков</div><div class="price">49 ₽</div><ul class="list"><li>Алмазная кирка Эффективность V + 32 Изумруда</li></ul></div><button class="buy" onclick="openM('Начальный Кейс Бесков','case give {NICK} beski_miner {CNT}',49,true)">Купить ключ</button></div>
+    <div class="card"><div><div class="cname" style="color:#40c4ff;">Продвинутый Кейс Бесков</div><div class="price">139 ₽</div><ul class="list"><li>3 Жителя + 32 Изумруд. блока + 6 Незерита</li></ul></div><button class="buy" onclick="openM('Продвинутый Кейс Бесков','case give {NICK} beski_villager {CNT}',139,true)">Купить ключ</button></div>
+    <div class="card"><div><div class="cname" style="color:#448aff;">Незеритовый Кейс Бесков</div><div class="price">279 ₽</div><ul class="list"><li>Сет Повелителя Бесков + Неразрушимая Кирка</li></ul></div><button class="buy" onclick="openM('Незеритовый Кейс Бесков','case give {NICK} beski_god {CNT}',279,true)">Купить ключ</button></div>
+    </div>
+</div>
+
+<div id="tab-skins" class="tab-pane">
+    <div class="sec">🎭 Уникальные Скины BloodArena</div><div class="grid">
+    <div class="card"><div><div class="cname" style="color:#ff5252;">Скин «Кровавый Убийца»</div><div class="price">39 ₽</div><ul class="list"><li>Тёмно-красный плащ и маска арены</li><li>Мгновенная установка в игре</li></ul></div><button class="buy" onclick="openM('Скин «Кровавый Убийца»','skin set {NICK} BloodKiller',39,false)">Купить скин</button></div>
+    <div class="card"><div><div class="cname" style="color:#00e5ff;">Скин «Повелитель Бесков»</div><div class="price">59 ₽</div><ul class="list"><li>Алмазно-незеритовая броня шахтёра</li><li>Мгновенная установка в игре</li></ul></div><button class="buy" onclick="openM('Скин «Повелитель Бесков»','skin set {NICK} BeskiLord',59,false)">Купить скин</button></div>
+    <div class="card"><div><div class="cname" style="color:#ffae00;">Скин «Демон ПВП»</div><div class="price">79 ₽</div><ul class="list"><li>Огненные глаза и корона чемпиона</li><li>Мгновенная установка в игре</li></ul></div><button class="buy" onclick="openM('Скин «Демон ПВП»','skin set {NICK} PvPDemon',79,false)">Купить скин</button></div>
+    </div>
+</div>
+</div>
+
+<div id="tab-models" class="tab-pane">
+    <div class="sec">👑 Эксклюзивные 3D-Модельки на персонажа (Меню /model в игре)</div><div class="grid">
+    <div class="card"><div><div class="cname" style="color:#ff1e42;">Крылья Кровавого Демона</div><div class="price">149 ₽</div><ul class="list"><li>Огромные крылья за спиной персонажа</li><li>Надеваются в один клик через /model</li></ul></div><button class="buy" onclick="openM('Крылья Кровавого Демона','model give {NICK} wings_demon',149,false)">Купить модельку</button></div>
+    <div class="card"><div><div class="cname" style="color:#ffae00;">Корона Чемпиона Арены</div><div class="price">99 ₽</div><ul class="list"><li>Золотая корона победителя над головой</li><li>Видна всем игрокам без модов</li></ul></div><button class="buy" onclick="openM('Корона Чемпиона Арены','model give {NICK} crown_champ',99,false)">Купить модельку</button></div>
+    <div class="card"><div><div class="cname" style="color:#ff5252;">Рога Повелителя Бесков</div><div class="price">119 ₽</div><ul class="list"><li>Тёмные рога лорда на шлеме</li><li>Надеваются в один клик через /model</li></ul></div><button class="buy" onclick="openM('Рога Повелителя Бесков','model give {NICK} horns_lord',119,false)">Купить модельку</button></div>
+    <div class="card"><div><div class="cname" style="color:#ffe57f;">Нимб Святого Воина</div><div class="price">89 ₽</div><ul class="list"><li>Светящийся золотой нимб над головой</li><li>Виден всем игрокам без модов</li></ul></div><button class="buy" onclick="openM('Нимб Святого Воина','model give {NICK} halo_angel',89,false)">Купить модельку</button></div>
+    <div class="card"><div><div class="cname" style="color:#00e5ff;">Неоновая Катана за спиной</div><div class="price">129 ₽</div><ul class="list"><li>Светящийся алмазный клинок</li><li>Надевается в один клик через /model</li></ul></div><button class="buy" onclick="openM('Неоновая Катана за спиной','model give {NICK} katana_back',129,false)">Купить модельку</button></div>
+    <div class="card"><div><div class="cname" style="color:#e040fb;">Голова Древнего Дракона</div><div class="price">179 ₽</div><ul class="list"><li>Анимированная пасть дракона на голове</li><li>Самая редкая моделька сервера</li></ul></div><button class="buy" onclick="openM('Голова Древнего Дракона','model give {NICK} dragon_head',179,false)">Купить модельку</button></div>
+    </div>
+</div>
+<div class="modal" id="mod"><div class="mbox">
+    <span class="x" onclick="closeM()">&times;</span>
+    <h2 id="mTit">Оформление заказа</h2>
+    <div id="mPr" style="color:var(--gold);font-size:1.35rem;font-weight:900;margin:4px 0 12px"></div>
+    <label style="color:var(--mut);font-size:0.85rem">Ваш игровой никнейм:</label>
+    <input type="text" id="nick" placeholder="Например: 5566wert1" oninput="upd()">
+    <div id="cntBox"><label style="color:var(--mut);font-size:0.85rem">Количество ключей:</label><input type="number" id="cnt" value="1" min="1" max="50" oninput="upd()"></div>
+    <label style="color:var(--mut);font-size:0.85rem">Способ оплаты:</label>
+    <div class="pay-grid">
+        <div class="pay-opt active" onclick="setPay(this,'sbp')">📱 СБП (QR)</div>
+        <div class="pay-opt" onclick="setPay(this,'card')">💳 Банк. карта</div>
+        
+    </div>
+    <div id="qrArea" class="qr-box">📱 Реальная оплата по СБП / Карте<br><span style="color:#d90429;font-size:0.78rem;">Выдача на сервере произойдёт автоматически после подтверждения платежа кассой.</span></div>
+    <div id="ownerPassBox" style="display:none;margin:10px 0;">
+        <label style="color:#ffae00;font-size:0.85rem;font-weight:700;">🔒 Секретный пароль Овнера для теста:</label>
+        <input type="password" id="ownerPass" placeholder="Введите пароль (5566wert1)" style="margin-top:4px;border-color:#ffae00;">
+    </div>
+    <button class="buy" style="margin-top:10px;background:linear-gradient(90deg,#00c853,#009624);" onclick="payNow()">✔ Оплатить</button>
+</div></div>
+
+<script>
+let sClicks = 0, sTimer = null;
+function secretClick() {
+    sClicks++;
+    clearTimeout(sTimer);
+    sTimer = setTimeout(() => { sClicks = 0; }, 1500);
+    if (sClicks >= 5) {
+        sClicks = 0;
+        let p = prompt('🔒 Вход в секретный режим Овнера.\nВведите секретный пароль:');
+        if (p === OWNER_PIN) {
+            alert('✔ Секретный режим Овнера активирован! Теперь при покупке любого товара в окне оплаты появится кнопка мгновенной тестовой выдачи.');
+            payMode = 'test';
+            let grid = document.querySelector('.pay-grid');
+            if (grid && !document.getElementById('secretTestBtn')) {
+                grid.style.gridTemplateColumns = 'repeat(3,1fr)';
+                grid.innerHTML += '<div id="secretTestBtn" class="pay-opt active" onclick="setPay(this,\'test\')">🧪 Тест (Овнер)</div>';
+                document.getElementById('qrArea').style.display = 'none';
+                document.getElementById('ownerPassBox').style.display = 'block';
+                document.getElementById('ownerPass').value = OWNER_PIN;
+            }
+        } else if (p !== null) {
+            alert('⛔ Неверный пароль!');
+        }
+    }
+}
+</script>
+<script>
+let cTpl='',cPr=49,cTit='',isCase=true,payMode='sbp';
+const API = 'http://' + '127.0.0.1' + ':8095';
+const OWNER_PIN = 'админ 7777'; // Ваш секретный пароль для тестовой выдачи
+const SHOP_URL = 'https://bloodarena.trademc.org/'; // Сюда вставьте ссылку на ваш магазин EasyDonate / TradeMC
+
+function swTab(id,btn){
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById('tab-'+id).classList.add('active');
+    btn.classList.add('active');
+}
+function cp(t){navigator.clipboard.writeText(t);alert('IP скопирован: '+t);}
+function openM(t,tpl,p,ic){
+    cTit=t;cTpl=tpl;cPr=p;isCase=ic;
+    document.getElementById('mTit').innerText=t;
+    document.getElementById('cntBox').style.display=ic?'block':'none';
+    document.getElementById('mod').style.display='flex';
+    upd();
+}
+function closeM(){document.getElementById('mod').style.display='none';}
+function setPay(el,m){
+    payMode=m;
+    document.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('qrArea').style.display=(m==='test')?'none':'block';
+    document.getElementById('ownerPassBox').style.display=(m==='test')?'block':'none';
+}
+function upd(){
+    let c=isCase?(document.getElementById('cnt').value||1):1;
+    document.getElementById('mPr').innerText='К оплате: '+(cPr*c)+' ₽';
+}
+
+async function payNow(){
+    let n=document.getElementById('nick').value.trim();
+    if(!n) return alert('Введите ваш игровой никнейм!');
+    let c=isCase?(document.getElementById('cnt').value||1):1;
+
+    // Если выбрана реальная оплата (СБП или Банковская карта) — не выдаём бесплатно, а отправляем в платёжную кассу
+    if(payMode !== 'test'){
+        let tradeUrl = 'https://' + 'bloodarena.trademc.org/?username=' + encodeURIComponent(n);
+        window.open(tradeUrl, '_blank');
+        closeM();
+        return;
+    }
+
+    // Если выбран режим "Тест (Овнер)" — проверяем секретный пароль
+    let pin = document.getElementById('ownerPass').value.trim();
+    if(pin !== OWNER_PIN){
+        return alert('⛔ Ошибка доступа! Неверный пароль Овнера. Бесплатная выдача доступна только владельцу сервера.');
+    }
+
+    let finalCmd=cTpl.replace('{NICK}',n).replace('{CNT}',c);
+    let msgCmd='tellraw '+n+' {"text":"[BloodArena] ✔ Оплата была успешной! Товар выдан на ваш аккаунт.","color":"green","bold":true}';
+    let sndCmd='playsound minecraft:entity.player.levelup master '+n+' ~ ~ ~ 1 1.2';
+    try {
+        let r=await fetch(API+'/api/buy?cmd='+encodeURIComponent(finalCmd));
+        let d=await r.json();
+        if(d.ok){
+            await fetch(API+'/api/buy?cmd='+encodeURIComponent(msgCmd));
+            await fetch(API+'/api/buy?cmd='+encodeURIComponent(sndCmd));
+            alert('✔ Тестовая выдача выполнена успешно!');
+            document.getElementById('ownerPass').value='';
+            closeM();
+        } else {
+            alert('Сервер сейчас выключен! Запустите 1_Включить_сервер_24_7.bat.');
+        }
+    } catch(e) {
+        alert('Запустите сайт через «Открыть_сайт_с_оплатой.bat» в папке Сайт!');
+    }
+}
+
+async function poll(){
+    try {
+        let r=await fetch(API+'/api/status');
+        let d=await r.json();
+        document.getElementById('stCnt').innerText=d.count;
+        document.getElementById('evTime').innerText=d.eventIn;
+        document.getElementById('stDot').style.background=d.online?'#00e676':'#ff1e42';
+        document.getElementById('stTxt').innerText=d.online?'ОНЛАЙН':'ВЫКЛЮЧЕН';
+    } catch(e){}
+}
+poll();setInterval(poll,2000);
+</script></body></html>
